@@ -1,0 +1,6 @@
+server:
+  application:
+    name: StudentService
+  api:
+    version: /api/v1
+  port: 8082

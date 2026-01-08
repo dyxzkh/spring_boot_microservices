@@ -1,0 +1,6 @@
+server:
+  application:
+    name: AttendanceService
+  api:
+    version: /api/v1
+  port: 8083
