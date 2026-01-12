@@ -7,3 +7,6 @@ server:
 jwt:
   secret: 10e82a3527a0b0beb8ea3dcb10e82a3527a0b0beb8ea3dcb999838a6b471ee6c999838a6b471ee6c
   expiration: 3600000 # 1 hour
+spring:
+  profiles:
+    active: dev

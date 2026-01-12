@@ -3,7 +3,13 @@
   <component name="CompilerConfiguration">
     <annotationProcessing>
       <profile default="true" name="Default" enabled="true" />
-      <profile name="Annotation profile for api-gateway" enabled="true">
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="common-exception" />
+      </profile>
+      <profile name="Annotation profile for auth" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
@@ -23,6 +29,7 @@
       <module name="api-gateway" options="-parameters" />
       <module name="attendance-service" options="-parameters" />
       <module name="auth-service" options="-parameters" />
+      <module name="common-exception" options="-parameters" />
       <module name="school-service" options="-parameters" />
       <module name="student-service" options="-parameters" />
     </option>

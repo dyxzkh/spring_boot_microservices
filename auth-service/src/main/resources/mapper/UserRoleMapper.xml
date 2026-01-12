@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.sovandy.auth.mapper.UserRoleMapper">
+
+    <resultMap id="UserRoleResultMap" type="com.sovandy.auth.model.entity.UserRole">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="roleId" column="role_id"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="createdBy" column="created_by"/>
+        <result property="lastUpdatedAt" column="last_updated_at"/>
+        <result property="lastUpdatedBy" column="last_updated_by"/>
+        <result property="isEnabled" column="is_enabled"/>
+    </resultMap>
+
+    <select id="getById" resultMap="UserRoleResultMap">
+        SELECT * FROM user_role WHERE id = #{id}
+    </select>
+
+    <select id="getRolesByUserId" resultMap="UserRoleResultMap">
+        SELECT * FROM user_role WHERE user_id = #{userId} AND is_enabled = TRUE
+    </select>
+
+    <select id="getUsersByRoleId" resultMap="UserRoleResultMap">
+        SELECT * FROM user_role WHERE role_id = #{roleId} AND is_enabled = TRUE
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO user_role (
+        id, user_id, role_id, created_at, created_by, last_updated_at, last_updated_by, is_enabled
+        ) VALUES (
+        #{id}, #{userId}, #{roleId}, #{createdAt}, #{createdBy}, #{lastUpdatedAt}, #{lastUpdatedBy}, #{isEnabled}
+        )
+    </insert>
+
+    <delete id="delete">
+        DELETE FROM user_role WHERE id = #{id}
+    </delete>
+
+    <delete id="deleteByUserId">
+        DELETE FROM user_role WHERE user_id = #{userId}
+    </delete>
+
+    <delete id="deleteByRoleId">
+        DELETE FROM user_role WHERE role_id = #{roleId}
+    </delete>
+</mapper>

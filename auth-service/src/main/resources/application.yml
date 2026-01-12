@@ -4,3 +4,17 @@ server:
   api:
     version: /api/v1
   port: 8084
+spring:
+  profiles:
+    active: dev
+  mvc:
+    throw-exception-if-no-handler-found: true
+    dispatch-options-request: true
+    servlet:
+      path: ${server.api.version}
+  web:
+    resources:
+      add-mappings: false
+jwt:
+  secret: 10e82a3527a0b0beb8ea3dcb10e82a3527a0b0beb8ea3dcb999838a6b471ee6c999838a6b471ee6c
+  expiration: 3600000 # 1 hour

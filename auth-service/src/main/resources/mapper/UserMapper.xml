@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.sovandy.auth.mapper.UserMapper">
+    <resultMap id="UserResultMap" type="com.sovandy.auth.model.entity.User">
+        <id property="id" column="id"/>
+        <result property="username" column="username"/>
+        <result property="passwordHash" column="password_hash"/>
+        <result property="lastLoginAt" column="last_login_at"/>
+        <result property="failedLoginAttempts" column="failed_login_attempts"/>
+        <result property="accountLockedUntil" column="account_locked_until"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="createdBy" column="created_by"/>
+        <result property="lastUpdatedAt" column="last_updated_at"/>
+        <result property="lastUpdatedBy" column="last_updated_by"/>
+        <result property="isEnabled" column="is_enabled"/>
+    </resultMap>
+
+    <select id="getById" resultMap="UserResultMap">
+        SELECT * FROM users WHERE id = #{id}
+    </select>
+
+    <select id="existsByUsername" parameterType="string" resultType="boolean">
+        SELECT CASE WHEN COUNT(*) > 0 THEN true ELSE false END
+        FROM users
+        WHERE username = #{username}
+    </select>
+
+    <select id="getByUsername" resultMap="UserResultMap">
+        SELECT * FROM users WHERE username = #{username}
+    </select>
+
+    <select id="getAll" resultMap="UserResultMap">
+        SELECT * FROM users
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO users (
+        id, username, password_hash, last_login_at, failed_login_attempts,
+        account_locked_until, created_at, created_by, last_updated_at,
+        last_updated_by, is_enabled
+        ) VALUES (
+        #{id}, #{username}, #{passwordHash}, #{lastLoginAt}, #{failedLoginAttempts},
+        #{accountLockedUntil}, #{createdAt}, #{createdBy}, #{lastUpdatedAt},
+        #{lastUpdatedBy}, #{isEnabled}
+        )
+    </insert>
+
+    <update id="update">
+        UPDATE users
+        SET username = #{username},
+        password_hash = #{passwordHash},
+        last_login_at = #{lastLoginAt},
+        failed_login_attempts = #{failedLoginAttempts},
+        account_locked_until = #{accountLockedUntil},
+        last_updated_at = #{lastUpdatedAt},
+        last_updated_by = #{lastUpdatedBy},
+        is_enabled = #{isEnabled}
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateFCMToken">
+        UPDATE users
+        SET fcm_token = #{token}
+        WHERE id = #{userId}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM users WHERE id = #{id}
+    </delete>
+</mapper>

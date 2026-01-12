@@ -14,9 +14,6 @@ import org.springframework.security.config.web.server.ServerHttpSecurity;
 import org.springframework.security.web.server.SecurityWebFilterChain;
 import org.springframework.web.server.ResponseStatusException;
 import reactor.core.publisher.Mono;
-import java.nio.charset.StandardCharsets;
-import java.util.HashMap;
-import java.util.Map;
 
 @Configuration
 @EnableWebFluxSecurity
@@ -36,16 +33,11 @@ public class SecurityConfig {
     @Bean
     public SecurityWebFilterChain securityWebFilterChain(ServerHttpSecurity http) {
         return http
+                .cors(cors -> {})
                 .csrf(ServerHttpSecurity.CsrfSpec::disable)
                 .authorizeExchange(exchanges -> exchanges
                         .pathMatchers(
-                                apiPrefix + "/auth/**",
-                                "/swagger-ui/**",
-                                "/v3/api-docs/**",
-                                "/webjars/**",
-                                "/actuator/health",
-                                "/favicon.ico",
-                                "/error"
+                                apiPrefix + "/auth/**"
                         ).permitAll()
                         .anyExchange().authenticated()
                 )
@@ -72,3 +64,4 @@ public class SecurityConfig {
                 .build();
     }
 }
+

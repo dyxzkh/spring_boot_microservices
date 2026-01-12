@@ -1,28 +1,37 @@
 spring:
   cloud:
     gateway:
-      default-filters:
-        - StripPrefix=0 # Keep full path
-      routes:
-        - id: school-service
-          uri: http://localhost:8081
-          predicates:
-            - Path=/api/v1/schools/**
+      server:
+        webflux:
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowed-origins: "http://localhost:4200"
+                allowed-methods: "*"
+                allowed-headers: "*"
+                allow-credentials: true
+          default-filters:
+            - StripPrefix=0
+          routes:
+            - id: school-service
+              uri: http://localhost:8081
+              predicates:
+                - Path=${server.api.version}/schools/**
 
-        - id: student-service
-          uri: http://localhost:8082
-          predicates:
-            - Path=/api/v1/students/**
+            - id: student-service
+              uri: http://localhost:8082
+              predicates:
+                - Path=${server.api.version}/students/**
 
-        - id: attendance-service
-          uri: http://localhost:8083
-          predicates:
-            - Path=/api/v1/attendance/**
+            - id: attendance-service
+              uri: http://localhost:8083
+              predicates:
+                - Path=${server.api.version}/attendance/**
 
-        - id: auth-service
-          uri: http://localhost:8084
-          predicates:
-            - Path=/api/v1/auth/**
+            - id: auth-service
+              uri: http://localhost:8084
+              predicates:
+                - Path=${server.api.version}/auth/**, ${server.api.version}/user/**, ${server.api.version}/notifications/**
 logging:
   level:
     com.sovandy.api_gateway.exception.GlobalExceptionHandler: DEBUG

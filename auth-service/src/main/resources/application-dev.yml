@@ -4,14 +4,13 @@ spring:
     username: postgres
     password: root
     driver-class-name: org.postgresql.Driver
-  hikari:
-    maximum-pool-size: 10
-    minimum-idle: 2
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
 
 mybatis:
-  mapper-locations: classpath:mappers/**/*.xml
-  type-aliases-package: com.sovandy.auth.model.*
-  type-handlers-package: com.sovandy.auth.config
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: com.sovandy.auth.model.entity.*
   configuration:
     map-underscore-to-camel-case: true
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
@@ -20,7 +19,3 @@ logging:
   level:
     root: INFO
     com.sovandy.auth: DEBUG
-
-jwt:
-  secret: 10e82a3527a0b0beb8ea3dcb999838a6b471ee6c
-  expiration: 3600000 # 1 hour
